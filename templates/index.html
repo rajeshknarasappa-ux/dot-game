@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOT GAME – The Ultimate Dot Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-purple"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" id="brand-home-link">
+        <div class="brand-logo" aria-hidden="true">
+          <span class="dot-tl"></span>
+          <span class="dot-tr"></span>
+          <span class="dot-bl"></span>
+          <span class="dot-br"></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">DOT GAME</span>
+          <span class="brand-sub">ULTIMATE CHALLENGE</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Main navigation">
+        <button class="nav-pill active" data-view="home">Home</button>
+        <button class="nav-pill" data-view="levels">Levels</button>
+        <button class="nav-pill" data-view="stats">Stats</button>
+        <button class="nav-pill" data-view="howto">How to Play</button>
+        <button class="nav-pill" data-view="arena">Arena</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="level-badge" id="nav-level-badge">
+          <span class="pulse-dot"></span>
+          <span id="nav-level-text">LVL 1 / 10</span>
+        </div>
+        <button class="icon-btn" id="nav-sound-btn" title="Toggle Sound" aria-label="Toggle Sound">
+          <span id="nav-sound-icon">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-left">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            <span>TACTICAL GRID STRATEGY &middot; 10 CAMPAIGN LEVELS</span>
+          </div>
+
+          <h1 class="hero-title">DOT GAME</h1>
+          <p class="hero-subtitle">Connect the dots. Complete the boxes. Win!</p>
+          <p class="hero-desc">
+            Outsmart our Python-powered Neon AI across 10 escalating arenas—from a rapid 4&times;4 warm-up all the way to the ruthless 12&times;12 Expert Mode. Claim chains, master double-dealing, and conquer the grid.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" id="btn-home-play">
+              <span>&#9654;</span> Play Game
+            </button>
+            <button class="btn btn-secondary" id="btn-home-levels">
+              <span>&#8862;</span> Level Selection
+            </button>
+            <button class="btn btn-secondary" id="btn-home-howto">
+              <span>?</span> How to Play
+            </button>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="mini-stat-card">
+              <span class="mini-stat-label">UNLOCKED LEVEL</span>
+              <span class="mini-stat-value text-cyan" id="home-unlocked-level">Level 1</span>
+            </div>
+            <div class="mini-stat-card">
+              <span class="mini-stat-label">CAMPAIGN WINS</span>
+              <span class="mini-stat-value text-purple" id="home-campaign-wins">0</span>
+            </div>
+            <div class="mini-stat-card">
+              <span class="mini-stat-label">MAX GRID</span>
+              <span class="mini-stat-value text-white">12&times;12 Expert</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="preview-card">
+            <div class="preview-header">LIVE GRID PREVIEW &middot; 4&times;4</div>
+            <div class="preview-board-wrap">
+              <svg viewBox="0 0 240 240" class="preview-svg" aria-label="4x4 Dots and Boxes preview">
+                <!-- P1 completed top-left box -->
+                <rect x="34" y="34" width="52" height="52" rx="8" fill="rgba(0, 212, 255, 0.16)" stroke="rgba(0, 212, 255, 0.4)" stroke-width="1" />
+                <text x="60" y="66" text-anchor="middle" fill="#00d4ff" font-family="Orbitron, sans-serif" font-weight="700" font-size="16">P1</text>
+
+                <!-- AI completed center box -->
+                <rect x="94" y="94" width="52" height="52" rx="8" fill="rgba(168, 85, 247, 0.18)" stroke="rgba(168, 85, 247, 0.45)" stroke-width="1" />
+                <text x="120" y="126" text-anchor="middle" fill="#d946ef" font-family="Orbitron, sans-serif" font-weight="700" font-size="16">AI</text>
+
+                <!-- P1 Neon Edges -->
+                <line x1="30" y1="30" x2="90" y2="30" stroke="#00d4ff" stroke-width="4.5" stroke-linecap="round" class="glow-cyan" />
+                <line x1="30" y1="30" x2="30" y2="90" stroke="#00d4ff" stroke-width="4.5" stroke-linecap="round" class="glow-cyan" />
+                <line x1="90" y1="30" x2="90" y2="90" stroke="#00d4ff" stroke-width="4.5" stroke-linecap="round" class="glow-cyan" />
+                <line x1="30" y1="90" x2="90" y2="90" stroke="#00d4ff" stroke-width="4.5" stroke-linecap="round" class="glow-cyan" />
+                <line x1="150" y1="30" x2="210" y2="30" stroke="#00d4ff" stroke-width="4.5" stroke-linecap="round" class="glow-cyan" />
+
+                <!-- AI Neon Edges -->
+                <line x1="90" y1="90" x2="150" y2="90" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" class="glow-purple" />
+                <line x1="90" y1="90" x2="90" y2="150" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" class="glow-purple" />
+                <line x1="150" y1="90" x2="150" y2="150" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" class="glow-purple" />
+                <line x1="90" y1="150" x2="150" y2="150" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" class="glow-purple" />
+                <line x1="150" y1="150" x2="210" y2="150" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" class="glow-purple" />
+
+                <!-- Animated dashed hint edge -->
+                <line x1="210" y1="30" x2="210" y2="90" stroke="rgba(148, 163, 184, 0.6)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" class="preview-dash" />
+
+                <!-- 4x4 Dots -->
+                <g fill="#f8fafc" class="preview-dots">
+                  <circle cx="30" cy="30" r="5" /><circle cx="90" cy="30" r="5" /><circle cx="150" cy="30" r="5" /><circle cx="210" cy="30" r="5" />
+                  <circle cx="30" cy="90" r="5" /><circle cx="90" cy="90" r="5" /><circle cx="150" cy="90" r="5" /><circle cx="210" cy="90" r="5" />
+                  <circle cx="30" cy="150" r="5" /><circle cx="90" cy="150" r="5" /><circle cx="150" cy="150" r="5" /><circle cx="210" cy="150" r="5" />
+                  <circle cx="30" cy="210" r="5" /><circle cx="90" cy="210" r="5" /><circle cx="150" cy="210" r="5" /><circle cx="210" cy="210" r="5" />
+                </g>
+              </svg>
+            </div>
+            <div class="preview-footer">
+              <span class="text-muted">Interactive Python + JS Engine</span>
+              <button class="link-btn" id="btn-home-2p-duel">2P Local Duel &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon icon-cyan">&#9889;</div>
+          <h3>Instant Campaign</h3>
+          <p>Jump straight into your highest unlocked arena and battle our adaptive Python AI.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-purple">&#128101;</div>
+          <h3>2-Player Local Mode</h3>
+          <p>Challenge a friend on the same device with Blue vs Red neon tracking and live score HUD.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-indigo">&#9638;</div>
+          <h3>10 Escalating Grids</h3>
+          <p>Progress from 4&times;4 Rookie all the way to the 12&times;12 Expert Mode tactical showdown.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEVELS VIEW ==================== -->
+    <section id="view-levels" class="view">
+      <div class="section-header-card">
+        <div>
+          <span class="eyebrow-text">CAMPAIGN PROGRESSION</span>
+          <h2 class="section-title">Select Your Arena</h2>
+          <p class="section-sub">Complete each grid by outscoring the AI to unlock the next challenge.</p>
+        </div>
+        <div class="mastery-box">
+          <div class="mastery-meta">
+            <span>Campaign Mastery</span>
+            <strong id="levels-mastery-text">0 / 10 Completed</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="levels-mastery-bar" style="width: 0%;"></div>
+          </div>
+          <button class="btn btn-danger-outline btn-sm" id="btn-reset-progress">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="levels-grid" id="levels-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== STATS VIEW ==================== -->
+    <section id="view-stats" class="view">
+      <div class="section-header-card">
+        <div>
+          <span class="eyebrow-text">PLAYER TELEMETRY</span>
+          <h2 class="section-title">Career Statistics</h2>
+          <p class="section-sub">Track your campaign victories, win rate, and boxes claimed against the Neon AI.</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="btn-stats-play">Continue Campaign &#9654;</button>
+        </div>
+      </div>
+
+      <div class="stats-kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">GAMES PLAYED</span>
+          <span class="kpi-value text-white" id="stat-games-played">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">CAMPAIGN WINS</span>
+          <span class="kpi-value text-cyan" id="stat-wins">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">LOSSES / DRAWS</span>
+          <span class="kpi-value text-purple" id="stat-losses-draws">0 / 0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">WIN RATE</span>
+          <span class="kpi-value text-green" id="stat-win-rate">0%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">BOXES CLAIMED</span>
+          <span class="kpi-value text-cyan" id="stat-boxes-claimed">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">HIGHEST SCORE</span>
+          <span class="kpi-value text-purple" id="stat-highest-score">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">LEVELS COMPLETED</span>
+          <span class="kpi-value text-cyan" id="stat-levels-completed">0 / 10</span>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">Campaign Ladder Status</h3>
+        <div class="stats-levels-list" id="stats-levels-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY VIEW ==================== -->
+    <section id="view-howto" class="view">
+      <div class="section-header-card">
+        <div>
+          <span class="eyebrow-text">TACTICAL BRIEFING</span>
+          <h2 class="section-title">How to Play DOT GAME</h2>
+          <p class="section-sub">Master the rules of Dots &amp; Boxes and outmaneuver the Python AI.</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="btn-howto-start">Enter Arena &#9654;</button>
+        </div>
+      </div>
+
+      <div class="howto-grid">
+        <div class="howto-card">
+          <div class="howto-step">01</div>
+          <h3>Connect Two Dots</h3>
+          <p>On your turn, click any unclaimed horizontal or vertical line between two adjacent dots to claim it in your neon color.</p>
+        </div>
+        <div class="howto-card">
+          <div class="howto-step">02</div>
+          <h3>Complete a Box</h3>
+          <p>Drawing the 4th and final side of a 1&times;1 square claims that box for your score and awards you an <strong>immediate extra turn</strong>.</p>
+        </div>
+        <div class="howto-card">
+          <div class="howto-step">03</div>
+          <h3>Avoid 3-Sided Traps</h3>
+          <p>Drawing the 3rd side of a square lets your opponent close it on their next move—potentially triggering a long chain capture.</p>
+        </div>
+        <div class="howto-card">
+          <div class="howto-step">04</div>
+          <h3>Unlock All 10 Levels</h3>
+          <p>Outscore the Python AI in Single Player mode to unlock the next grid size, advancing from 4&times;4 Rookie up to 12&times;12 Expert Mode.</p>
+        </div>
+      </div>
+
+      <div class="panel-card strategy-banner">
+        <div>
+          <h3>Pro Tip: The Double-Cross</h3>
+          <p>In higher levels (6&ndash;10), when forced to give away a chain, look for opportunities to sacrifice only the last 2 boxes of a chain so your opponent is forced to open the next big chain for you!</p>
+        </div>
+        <button class="btn btn-secondary" id="btn-howto-levels">Browse All 10 Levels</button>
+      </div>
+    </section>
+
+    <!-- ==================== ARENA VIEW ==================== -->
+    <section id="view-arena" class="view">
+      <!-- Arena Top Control Bar -->
+      <div class="arena-toolbar">
+        <div class="arena-toolbar-left">
+          <button class="btn btn-dark btn-sm" id="btn-back-levels">&larr; Back to Levels</button>
+          <div class="arena-title-group">
+            <h2 class="arena-title" id="arena-title">Level 1 &middot; 4&times;4 Grid</h2>
+            <div class="arena-badges">
+              <span class="badge badge-purple" id="arena-diff-badge">Rookie</span>
+              <span class="badge badge-cyan-outline" id="arena-mode-badge">SINGLE PLAYER &middot; VS AI</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arena-toolbar-right">
+          <button class="btn btn-dark btn-sm" id="btn-toggle-mode">2-Player Mode</button>
+          <button class="btn btn-dark btn-sm" id="btn-pause-game">&#9208; Pause Game</button>
+          <button class="btn btn-primary btn-sm" id="btn-restart-game">&#8635; Restart Game</button>
+          <button class="btn btn-dark btn-sm" id="btn-arena-sound">&#128266; Sound: On</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Score & Turn HUD -->
+      <div class="hud-grid">
+        <!-- Player 1 Card -->
+        <div class="hud-card player-card active-p1" id="hud-p1-card">
+          <div class="player-avatar avatar-p1">P1</div>
+          <div class="player-info">
+            <span class="player-tag">BLUE &middot; PLAYER 1</span>
+            <strong class="player-name">Player 1</strong>
+          </div>
+          <div class="player-right">
+            <span class="turn-pill pill-p1" id="hud-p1-turn">PLAYER 1 TURN</span>
+            <span class="player-score score-p1" id="hud-p1-score">0</span>
+          </div>
+        </div>
+
+        <!-- Center Status & Progress Card -->
+        <div class="hud-card center-hud-card">
+          <div class="center-turn-title" id="hud-turn-banner">YOUR TURN (BLUE)</div>
+          <div class="center-metrics">
+            <span>Completed: <strong id="hud-completed">0</strong></span>
+            <span>Total Boxes: <strong id="hud-total">9</strong></span>
+            <span>Moves: <strong id="hud-moves">0</strong></span>
+            <span>Time: <strong id="hud-timer">00:00</strong></span>
+          </div>
+          <div class="hud-progress-row">
+            <span>Game Progress</span>
+            <span id="hud-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="hud-progress-bar" style="width: 0%;"></div>
+          </div>
+          <div class="hud-status-msg" id="hud-status-msg">Player 1's turn &mdash; select a line</div>
+        </div>
+
+        <!-- Player 2 / AI Card -->
+        <div class="hud-card player-card" id="hud-p2-card">
+          <div class="player-avatar avatar-ai" id="hud-p2-avatar">AI</div>
+          <div class="player-info">
+            <span class="player-tag" id="hud-p2-tag">PYTHON AI</span>
+            <strong class="player-name" id="hud-p2-name">Computer (Rookie)</strong>
+          </div>
+          <div class="player-right">
+            <span class="turn-pill pill-ai hidden" id="hud-p2-turn">AI TURN</span>
+            <span class="player-score score-ai" id="hud-p2-score">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Arena Board + Match Telemetry -->
+      <div class="arena-main-grid">
+        <div class="board-panel">
+          <div class="board-container" id="board-container">
+            <!-- SVG board injected by board.js -->
+          </div>
+          <div class="pause-overlay hidden" id="pause-overlay">
+            <div class="pause-box">
+              <h3>GAME PAUSED</h3>
+              <p>Take a breather. Your grid state is preserved.</p>
+              <button class="btn btn-primary" id="btn-resume-game">&#9654; Resume Game</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="telemetry-panel">
+          <div class="telemetry-header">
+            <h3>Match Telemetry</h3>
+            <span class="telemetry-sub" id="telemetry-grid-sub">4&times;4 Dots (9 Boxes)</span>
+          </div>
+
+          <div class="telemetry-legend">
+            <span class="legend-item"><span class="legend-dot dot-p1"></span> Player 1</span>
+            <span class="legend-item"><span class="legend-dot dot-ai" id="telemetry-p2-dot"></span> <span id="telemetry-p2-label">Computer (Rookie)</span></span>
+          </div>
+
+          <div class="tip-box">
+            <span class="tip-title" id="telemetry-tip-title">BEGINNER TIP</span>
+            <p id="telemetry-tip-text">Complete the 4th side of any square to claim it and earn an extra turn.</p>
+          </div>
+
+          <div class="recent-moves-section">
+            <span class="recent-title">RECENT MOVES</span>
+            <div class="recent-moves-list" id="recent-moves-list">
+              <div class="move-empty">No moves yet. Draw the first line!</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== GAME OVER MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="gameover-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <div class="modal-card">
+      <div class="modal-badge" id="modal-badge">VICTORY</div>
+      <h2 class="modal-title" id="modal-title">Arena Conquered!</h2>
+      <p class="modal-sub" id="modal-sub">You outscored the Python AI.</p>
+
+      <div class="modal-unlock-banner hidden" id="modal-unlock-banner">
+        &#128275; <strong id="modal-unlock-text">Level 2 Unlocked!</strong>
+      </div>
+
+      <div class="modal-scores">
+        <div class="modal-score-box p1">
+          <span>Player 1</span>
+          <strong id="modal-p1-score">0</strong>
+        </div>
+        <div class="modal-vs">VS</div>
+        <div class="modal-score-box p2" id="modal-p2-box">
+          <span id="modal-p2-label">Computer</span>
+          <strong id="modal-p2-score">0</strong>
+        </div>
+      </div>
+
+      <div class="modal-stats-row">
+        <div class="modal-stat-item">
+          <span>TOTAL MOVES</span>
+          <strong id="modal-total-moves">0</strong>
+        </div>
+        <div class="modal-stat-item">
+          <span>TIME TAKEN</span>
+          <strong id="modal-time-taken">00:00</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary hidden" id="btn-modal-next">Next Level &#9654;</button>
+        <button class="btn btn-secondary" id="btn-modal-replay">&#8635; Play Again</button>
+        <button class="btn btn-dark" id="btn-modal-levels">Back to Levels</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/sound.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/board.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
